@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #f5f7f5;
+    --bg-accent: rgba(10, 120, 101, 0.14);
+    --bg-accent-soft: rgba(224, 146, 64, 0.14);
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-strong: rgba(255, 255, 255, 0.94);
+    --surface-muted: rgba(239, 243, 240, 0.92);
+    --text: #10231b;
+    --text-muted: #5f7067;
+    --border: rgba(16, 35, 27, 0.08);
+    --shadow: 0 16px 40px rgba(18, 40, 31, 0.08);
+    --shadow-strong: 0 24px 60px rgba(16, 35, 27, 0.12);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg: #08120f;
+    --bg-accent: rgba(31, 214, 178, 0.18);
+    --bg-accent-soft: rgba(255, 184, 102, 0.15);
+    --surface: rgba(10, 22, 18, 0.84);
+    --surface-strong: rgba(13, 28, 23, 0.94);
+    --surface-muted: rgba(20, 38, 31, 0.92);
+    --text: #edf7f1;
+    --text-muted: #8fa69a;
+    --border: rgba(237, 247, 241, 0.08);
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+    --shadow-strong: 0 26px 80px rgba(0, 0, 0, 0.42);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+      radial-gradient(circle at top left, var(--bg-accent), transparent 28%),
+      radial-gradient(circle at top right, var(--bg-accent-soft), transparent 24%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 24%),
+      var(--bg);
+    font-family: var(--font-body), sans-serif;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+  }
+
+  .glass-panel-strong {
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-strong);
+    backdrop-filter: blur(20px);
+  }
+
+  .section-kicker {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em];
+    background: rgba(16, 35, 27, 0.06);
+    color: var(--text-muted);
+  }
+
+  .dark .section-kicker {
+    background: rgba(237, 247, 241, 0.08);
+  }
+}
